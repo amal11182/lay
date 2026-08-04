@@ -1,0 +1,118 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+  background: #F4F5F7;
+  margin: 0;
+}
+
+.page {
+  padding: 4rem 2rem;
+}
+
+.card-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* ---- Pricing card (fixed) ---- */
+.pricing {
+  width: 100%;
+  max-width: 300px;             /* was: fixed width: 300px, overflowed with padding */
+  background-color: #fff;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);   /* was: box-shdow (typo, silently ignored) */
+  border-radius: 12px;          /* was: sharp corners, felt unfinished */
+  padding: 24px;
+  text-align: left;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.pricing:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+}
+
+.pricing--featured {
+  border: 2px solid #2952e3;
+  position: relative;
+}
+
+.pricing--featured::before {
+  content: "Most popular";
+  position: absolute;
+  top: -12px;
+  left: 24px;
+  background: #2952e3;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 100px;
+}
+
+.title {
+  font-size: 22px;
+  font-weight: bold;
+  margin: 0 0 8px;
+}
+
+.price {
+  font-size: 18px;
+  color: #1a8f4c;               /* kept the green intent, adjusted for contrast */
+  margin: 0 0 16px;
+}
+
+.price .period {
+  font-size: 13px;
+  color: #767676;
+  font-weight: 400;
+}
+
+.features {
+  list-style: none;
+  padding-left: 0;
+  margin: 0 0 20px;
+}
+
+.features li {
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+}
+
+.features li:last-child {
+  border-bottom: none;
+}
+
+.btn {
+  width: 100%;
+  background: #2952e3;          /* was: plain "blue" keyword, low contrast/generic */
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;           /* was: sharp corners */
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;              /* was: missing — button didn't look clickable */
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.btn:hover {
+  background: #1e3fb8;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn:focus-visible {
+  outline: 2px solid #2952e3;
+  outline-offset: 3px;
+}
